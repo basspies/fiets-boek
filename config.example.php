@@ -10,7 +10,9 @@ return [
         'path'   => __DIR__ . '/database/bakfietsgarage.sqlite',
 
         // Alleen nodig bij driver 'mysql':
-        'host' => '127.0.0.1',
+        // Met de Docker AMP-stack: PHP in Docker gebruikt 'mysql_db', PHP op je laptop 127.0.0.1.
+        // Op de hosting: vul hier de host van de hosting in.
+        'host' => is_file('/.dockerenv') ? 'mysql_db' : '127.0.0.1',
         'port' => 3306,
         'name' => 'bakfietsgarage',
         'user' => 'root',

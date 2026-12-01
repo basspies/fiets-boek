@@ -88,7 +88,10 @@ function take_flashes(): array
 // Waarde uit een POST-formulier, ingekort tot een maximale lengte.
 function post(string $key, int $max = 10000): string
 {
-    return mb_substr(trim((string) ($_POST[$key] ?? '')), 0, $max);
+    $value = $_POST[$key] ?? '';
+    // Ongeldige tekens (geen UTF-8) weghalen, anders weigert MySQL de hele opslag.
+    $value = is_string($value) ? mb_scrub($value, 'UTF-8') : '';
+    return mb_substr(trim($value), 0, $max);
 }
 
 // ---------- Foto's uploaden ----------
