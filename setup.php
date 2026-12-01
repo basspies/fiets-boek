@@ -28,6 +28,20 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 10) {
 }
 
 $driver = $GLOBALS['config']['db']['driver'] ?? 'mysql';
+
+// Bij MySQL: de database zelf aanmaken als die nog niet bestaat.
+if ($driver === 'mysql') {
+    $c = $GLOBALS['config']['db'];
+    if (!preg_match('/^[A-Za-z0-9_]+$/', $c['name'])) {
+        fwrite(STDERR, "De databasenaam in config.php mag alleen letters, cijfers en _ bevatten.\n");
+        exit(1);
+    }
+    $server = new PDO(sprintf('mysql:host=%s;port=%d;charset=utf8mb4', $c['host'], $c['port']), $c['user'], $c['pass'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    ]);
+    $server->exec("CREATE DATABASE IF NOT EXISTS `{$c['name']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    echo "Database `{$c['name']}` klaar.\n";
+}
 $id = $driver === 'sqlite' ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT UNSIGNED AUTO_INCREMENT PRIMARY KEY';
 $end = $driver === 'sqlite' ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
 
