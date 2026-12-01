@@ -4,6 +4,7 @@ admin-login.local.txt
 
 # Lokale database
 database/*.sqlite
+database/mail.log
 
 # Foto's die via het CMS zijn geüpload
 uploads/*

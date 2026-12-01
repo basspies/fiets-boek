@@ -66,5 +66,6 @@ require __DIR__ . '/_header.php';
         </label>
         <button type="submit" class="button">Inloggen</button>
     </form>
+    <p class="login-links"><a href="<?= e(admin_url('forgot-password.php')) ?>">Wachtwoord vergeten?</a></p>
 </div>
 <?php require __DIR__ . '/_footer.php'; ?>

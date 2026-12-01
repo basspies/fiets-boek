@@ -149,3 +149,76 @@ const PAGE_NAMES = [
     'over-ons' => 'Over ons',
     'contact'  => 'Contact',
 ];
+
+// ---------- Wachtwoord vergeten ----------
+
+const RESET_MINUTES = 60;        // zo lang is een resetlink geldig
+const RESET_COOLDOWN_MINUTES = 5; // niet vaker dan één mail per 5 minuten per account
+
+// Maakt de tabel aan als die nog niet bestaat (zodat je setup.php niet opnieuw hoeft te draaien).
+function ensure_password_resets_table(): void
+{
+    $sqlite = ($GLOBALS['config']['db']['driver'] ?? 'mysql') === 'sqlite';
+    $id = $sqlite ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT UNSIGNED AUTO_INCREMENT PRIMARY KEY';
+    $end = $sqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
+    db()->exec("CREATE TABLE IF NOT EXISTS password_resets (
+        id $id,
+        user_id INT NOT NULL,
+        token_hash CHAR(64) NOT NULL UNIQUE,
+        expires_at DATETIME NOT NULL,
+        used_at DATETIME NULL,
+        created_at DATETIME NOT NULL
+    )$end");
+}
+
+// Volledige URL (met https://domein) voor links in e-mails.
+// Op de live server 'site_url' in config.php invullen, bijv. 'https://bakfietsgarage.nl'.
+function absolute_url(string $path): string
+{
+    $site = rtrim((string) ($GLOBALS['config']['site_url'] ?? ''), '/');
+    if ($site === '') {
+        $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        $site = ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    }
+    return $site . $path;
+}
+
+// 'log' = mail niet versturen maar in database/mail.log zetten (lokaal ontwikkelen).
+// 'mail' = versturen met PHP mail() (op de hosting).
+function mail_method(): string
+{
+    $method = $GLOBALS['config']['mail']['method'] ?? null;
+    if ($method === null) {
+        $method = !empty($GLOBALS['config']['debug']) ? 'log' : 'mail';
+    }
+    return $method === 'mail' ? 'mail' : 'log';
+}
+
+function send_mail(string $to, string $subject, string $body): bool
+{
+    if (mail_method() === 'log') {
+        $entry = '[' . date('Y-m-d H:i:s') . "] Aan: $to\nOnderwerp: $subject\n\n$body\n" . str_repeat('-', 60) . "\n";
+        return file_put_contents(ROOT . '/database/mail.log', $entry, FILE_APPEND | LOCK_EX) !== false;
+    }
+
+    $from = (string) ($GLOBALS['config']['mail']['from'] ?? 'no-reply@bakfietsgarage.nl');
+    $headers = [
+        'From' => 'Bakfietsgarage Amersfoort <' . $from . '>',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ];
+    return mail($to, mb_encode_mimeheader($subject, 'UTF-8'), $body, $headers);
+}
+
+// Zoekt een geldige (niet verlopen, niet gebruikte) resetaanvraag bij een token uit de link.
+function find_password_reset(string $token): ?array
+{
+    if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
+        return null;
+    }
+    return db_one(
+        'SELECT r.id, r.user_id, u.email FROM password_resets r
+         JOIN users u ON u.id = r.user_id
+         WHERE r.token_hash = ? AND r.used_at IS NULL AND r.expires_at > ?',
+        [hash('sha256', $token), date('Y-m-d H:i:s')]
+    );
+}

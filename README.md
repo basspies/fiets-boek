@@ -30,6 +30,8 @@ Nodig: PHP 8.2 of hoger (zit in XAMPP). Lokaal is geen databaseserver nodig: we 
 - Diensten en prijzen: toevoegen, wijzigen, verwijderen, volgorde en zichtbaarheid.
 - Contactgegevens (telefoon, WhatsApp, e-mail, adres) en openingstijden.
 - Het eigen wachtwoord.
+- Wachtwoord vergeten: via de link op de inlogpagina krijgt de klant een e-mail met een resetlink.
+  Lokaal wordt geen echte mail verstuurd: de mail staat in `database/mail.log` en de link wordt op het scherm getoond.
 
 ## Database
 
@@ -41,6 +43,7 @@ Nodig: PHP 8.2 of hoger (zit in XAMPP). Lokaal is geen databaseserver nodig: we 
 | `settings` | `phone`, `whatsapp`, `email`, `address_line1`, `address_line2`, `opening_hours_nl`, `opening_hours_en` |
 | `users` | Admin-accounts (wachtwoorden als hash) |
 | `login_attempts` | Mislukte inlogpogingen (blokkade na 5 fouten) |
+| `password_resets` | Links voor "wachtwoord vergeten" (hash van de code, 1 uur geldig, één keer te gebruiken) |
 
 Foto's uit het CMS staan in `uploads/`.
 
@@ -72,6 +75,8 @@ De URL's per pagina en taal staan in `includes/routes.php` (`PAGES`). De links "
 
 1. Hosting met PHP 8.2+ en MySQL.
 2. Bestanden uploaden (zonder `config.php` en `database/*.sqlite`).
-3. Op de server `config.php` maken met `'driver' => 'mysql'`, de databasegegevens en `'debug' => false`.
+3. Op de server `config.php` maken met `'driver' => 'mysql'`, de databasegegevens, `'debug' => false`,
+   `'site_url' => 'https://bakfietsgarage.nl'` en `'mail' => ['method' => 'mail', ...]`.
+   Test daarna of de mail van "wachtwoord vergeten" echt aankomt.
 4. Via SSH `php setup.php --email=... --password=...` draaien voor het account van de klant.
 5. Domein bakfietsgarage.nl (Hostnet) naar de nieuwe hosting laten wijzen en HTTPS aanzetten.

@@ -86,6 +86,16 @@ $tables = [
         ip VARCHAR(45) NOT NULL,
         attempted_at DATETIME NOT NULL
     )$end",
+
+    // Links voor "wachtwoord vergeten" (alleen de hash van de code wordt opgeslagen).
+    "CREATE TABLE IF NOT EXISTS password_resets (
+        id $id,
+        user_id INT NOT NULL,
+        token_hash CHAR(64) NOT NULL UNIQUE,
+        expires_at DATETIME NOT NULL,
+        used_at DATETIME NULL,
+        created_at DATETIME NOT NULL
+    )$end",
 ];
 
 foreach ($tables as $sql) {

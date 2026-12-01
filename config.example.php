@@ -21,6 +21,18 @@ return [
     // Op de hosting eventueel vast invullen, bijvoorbeeld ''.
     'base_url' => null,
 
+    // Volledige adres van de site, voor links in e-mails (wachtwoord vergeten).
+    // null = automatisch. Op de hosting invullen, bijv. 'https://bakfietsgarage.nl'.
+    'site_url' => null,
+
+    // E-mail: 'log' = niet versturen, maar in database/mail.log zetten (lokaal).
+    //         'mail' = echt versturen met PHP mail() (hosting).
+    // null = automatisch: 'log' als debug aan staat, anders 'mail'.
+    'mail' => [
+        'method' => null,
+        'from'   => 'no-reply@bakfietsgarage.nl',
+    ],
+
     // Op de live server op false zetten.
     'debug' => true,
 ];
