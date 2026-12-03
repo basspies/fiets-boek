@@ -10,6 +10,8 @@ return [
     'nav_over-ons'       => 'Over ons',
     'nav_contact'        => 'Contact',
     'home_question'      => 'Welke bakfiets rijd jij?',
+    'make_appointment'   => 'Afspraak maken',
+    'call_us'            => 'Bel',
     'maintenance_repair' => 'Onderhoud en reparatie',
     'maintenance'        => 'Onderhoud',
     'maintenance_text'   => 'Servicebeurten, remmen, banden en aandrijving.',

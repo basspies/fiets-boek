@@ -10,6 +10,8 @@ return [
     'nav_over-ons'       => 'About us',
     'nav_contact'        => 'Contact',
     'home_question'      => 'Which cargo bike do you ride?',
+    'make_appointment'   => 'Make an appointment',
+    'call_us'            => 'Call',
     'maintenance_repair' => 'Maintenance and repair',
     'maintenance'        => 'Maintenance',
     'maintenance_text'   => 'Services, brakes, tyres and drivetrain.',

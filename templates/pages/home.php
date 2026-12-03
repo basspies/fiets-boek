@@ -10,12 +10,16 @@ $aboutImage = $about ? upload_url($about['image']) : null;
     <div class="hero-text">
         <h1><?= e(t('home_question')) ?></h1>
         <p class="lead"><?= e(field($page, 'intro')) ?></p>
+        <div class="actions">
+            <a class="btn btn-solid" href="<?= e(page_url('contact')) ?>"><?= e(t('make_appointment')) ?></a>
+            <a class="btn" href="<?= e(phone_link()) ?>"><?= e(t('call_us')) ?> <?= e(setting('phone')) ?></a>
+        </div>
     </div>
     <ul class="brands">
         <?php foreach ($brands as $slug => $name): ?>
             <li>
                 <a class="brand-card" href="<?= e(page_url('merken')) ?>#<?= $slug ?>">
-                    <span class="brand-photo brand-<?= $slug ?>" aria-hidden="true"><?= e($name) ?></span>
+                    <span class="brand-photo brand-<?= $slug ?>" aria-hidden="true"><?php require ROOT . '/templates/bike.svg.php' ?></span>
                     <span class="brand-body"><strong><?= e($name) ?></strong><span><?= e(t('maintenance_repair')) ?> &rarr;</span></span>
                 </a>
             </li>
@@ -41,10 +45,18 @@ $aboutImage = $about ? upload_url($about['image']) : null;
     </div>
 </section>
 
+<?php if (trim(field($page, 'body')) !== ''): ?>
+<section class="why">
+    <div class="wrap why-inner"><?= text_to_html(field($page, 'body')) ?></div>
+</section>
+<?php endif; ?>
+
 <?php if ($about): ?>
-<section class="wrap about<?= $aboutImage ? '' : ' about-no-photo' ?>">
+<section class="wrap about">
     <?php if ($aboutImage): ?>
         <img src="<?= e($aboutImage) ?>" alt="" loading="lazy">
+    <?php else: ?>
+        <div class="about-art"><?php require ROOT . '/templates/bike.svg.php' ?></div>
     <?php endif; ?>
     <div>
         <h2><?= e(t('about_heading')) ?></h2>
