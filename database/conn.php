@@ -1,16 +1,16 @@
 <?php
-// Simpele PDO-connector: om de db te verbinden 
-$DB_HOST = 'localhost';   
-$DB_NAME = 'bakfietsgarage';
-$DB_USER = 'root';       
-$DB_PASS = ''; 
+// Databaseverbinding als $conn.
+// De instellingen komen uit config.php (via includes/bootstrap.php en db()),
+// zodat er maar één plek is waar de databasegegevens staan.
+
+if (!function_exists('db')) {
+    require_once dirname(__DIR__) . '/includes/bootstrap.php';
+}
 
 try {
-    $conn = new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME", $DB_USER, $DB_PASS);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn = db();
 } catch (PDOException $e) {
-// controleert of de verbinden gelukt is anders stopt hij en geeft fout melding 
-  http_response_code(500);
-  exit('DB-verbinding mislukt');
+    // Verbinding mislukt: stoppen met een foutmelding (details alleen in debug-modus).
+    http_response_code(500);
+    exit('DB-verbinding mislukt' . (!empty($GLOBALS['config']['debug']) ? ': ' . $e->getMessage() : ''));
 }
-?>
