@@ -1,0 +1,133 @@
+/* Website Bakfietsgarage Amersfoort: homepagina volgens wireframe C ("Kies je merk"). */
+:root {
+    --ink: #2b2f2d;
+    --muted: #565d59;
+    --line: #d8dcda;
+    --soft: #eceeed;
+    --wrap: 1152px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+img { max-width: 100%; display: block; }
+a { color: var(--ink); }
+a:hover { color: #000; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { margin: 0; line-height: 1.15; }
+p { margin: 0; }
+
+.wrap { width: 100%; max-width: calc(var(--wrap) + 32px); margin: 0 auto; padding-inline: 16px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 20; background: #fff; padding: 8px 12px; }
+
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 600; text-decoration: none; }
+.btn-solid { background: var(--ink); color: #fff; }
+.btn-solid:hover { background: #000; color: #fff; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.logo { display: flex; flex-direction: column; font-weight: 700; font-size: 18px; line-height: 1.1; text-decoration: none; margin-right: auto; }
+.logo span { font-weight: 400; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lang-switch { font-size: 14px; font-weight: 600; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.menu-toggle { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; cursor: pointer; display: grid; place-items: center; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; background: var(--ink); position: relative; content: ""; }
+.menu-toggle span::before { position: absolute; top: -6px; }
+.menu-toggle span::after { position: absolute; top: 6px; }
+.main-nav { display: none; width: 100%; flex-direction: column; gap: 4px; padding: 8px 0; }
+.menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
+.main-nav a:not(.btn) { padding: 10px 0; text-decoration: none; font-size: 16px; }
+.main-nav a[aria-current="page"]:not(.btn) { font-weight: 700; text-decoration: underline; }
+.main-nav .btn { justify-content: center; margin-top: 8px; }
+
+/* Home */
+.hero { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; padding-bottom: 28px; }
+.hero-text { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.hero h1 { font-size: 28px; }
+.lead { font-size: 16px; }
+.brands { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.brand-card { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; height: 100%; }
+.brand-card:hover { border-color: var(--ink); }
+.brand-photo { flex: none; width: 96px; height: 72px; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--ink); }
+/* shortcut: getekende bakfiets op een kleurvlak i.p.v. foto's; vervang door echte merkfoto's zodra de klant ze aanlevert. */
+.brand-urban-arrow { background: #3d4a44; }
+.brand-gazelle-makki { background: #4a4540; }
+.brand-lovens { background: #40464d; }
+.bike { width: 100%; max-width: 240px; height: auto; transition: transform .2s; }
+.brand-card:hover .bike { transform: translateX(4px); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.brand-body { display: flex; flex-direction: column; gap: 2px; }
+.brand-body strong { font-size: 17px; }
+
+.teasers { display: grid; gap: 20px; padding-bottom: 28px; }
+.teasers div { display: flex; flex-direction: column; gap: 4px; }
+.teasers h2 { font-size: 20px; }
+
+.about { display: grid; gap: 12px; padding-bottom: 40px; }
+.about img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+.about div { display: flex; flex-direction: column; gap: 12px; }
+.about h2 { font-size: 22px; }
+.about p { line-height: 1.6; }
+
+.why { background: var(--soft); margin-bottom: 40px; }
+.why-inner { padding-top: 32px; padding-bottom: 32px; display: grid; gap: 12px; }
+.why h2 { font-size: 22px; }
+.why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.why li { padding-left: 28px; position: relative; font-weight: 600; }
+.why li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg); }
+.about-art { height: 200px; border-radius: 8px; background: var(--soft); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 24px; }
+
+/* Overige pagina's (tijdelijk) */
+.page { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; padding-bottom: 48px; max-width: 800px; }
+.page h1 { font-size: 32px; }
+.page h2 { font-size: 22px; margin-top: 8px; }
+.page p, .page ul { margin: 0; line-height: 1.6; }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #fff; font-size: 14px; line-height: 1.6; padding: 24px 0 96px; }
+.site-footer a { color: #fff; }
+.footer-grid { display: grid; gap: 14px; }
+
+/* Zwevende contactknop (telefoon) */
+.fab { position: fixed; right: 16px; bottom: 16px; z-index: 10; }
+.fab summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 56px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
+.fab summary::-webkit-details-marker { display: none; }
+.fab-menu { position: absolute; right: 0; bottom: 64px; display: flex; flex-direction: column; min-width: 160px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .15); overflow: hidden; }
+.fab-menu a { padding: 12px 16px; min-height: 44px; text-decoration: none; font-weight: 600; }
+.fab-menu a + a { border-top: 1px solid var(--line); }
+.fab-menu a:hover { background: var(--soft); }
+
+@media (min-width: 720px) {
+    .brands, .teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brand-card { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; gap: 0; }
+    .brand-photo { width: auto; height: 220px; border-radius: 0; font-size: 14px; }
+    .brand-body { padding: 20px; gap: 4px; }
+    .brand-body strong { font-size: 20px; }
+    .about { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+    .about img, .about-art { height: 320px; }
+    .why-inner { grid-template-columns: 1fr 2fr; column-gap: 56px; align-items: start; padding-top: 56px; padding-bottom: 56px; }
+    .why-inner p { grid-column: 2; }
+    .why ul { grid-template-columns: 1fr 1fr; }
+    .why { margin-bottom: 72px; }
+    .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+}
+
+@media (min-width: 1080px) {
+    .wrap { padding-inline: 64px; max-width: calc(var(--wrap) + 128px); }
+    .header-row { flex-wrap: nowrap; gap: 28px; padding-top: 20px; padding-bottom: 20px; }
+    .menu-toggle { display: none; }
+    .main-nav { display: flex; flex-direction: row; align-items: center; gap: 22px; width: auto; padding: 0; order: 1; }
+    .main-nav a:not(.btn) { font-size: 15px; padding: 0; }
+    .main-nav .btn { margin-top: 0; }
+    .lang-switch { order: 2; }
+    .hero { gap: 32px; padding-top: 72px; padding-bottom: 64px; }
+    .hero h1 { font-size: 46px; }
+    .lead { font-size: 18px; }
+    .brand-photo { height: 260px; }
+    .teasers { gap: 32px; padding-bottom: 72px; }
+    .teasers h2 { font-size: 22px; }
+    .about { padding-bottom: 72px; }
+    .about h2 { font-size: 30px; }
+    .site-footer { padding: 40px 0; }
+    .fab { display: none; }
+}
