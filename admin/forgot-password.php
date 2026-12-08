@@ -58,6 +58,7 @@ $adminTitle = 'Wachtwoord vergeten';
 require __DIR__ . '/_header.php';
 ?>
 <div class="login-box">
+    <span class="logo">Bakfietsgarage<span>Amersfoort</span></span>
     <h1>Wachtwoord vergeten</h1>
     <?php if ($sent): ?>
         <p class="flash flash-success" role="status">
@@ -71,14 +72,14 @@ require __DIR__ . '/_header.php';
             </p>
         <?php endif; ?>
     <?php else: ?>
-        <form method="post" class="form">
+        <form method="post" class="group">
             <?= csrf_field() ?>
-            <p class="muted">Vul je e-mailadres in. Je krijgt een e-mail met een link om een nieuw wachtwoord te kiezen.</p>
-            <label>
-                E-mailadres
-                <input type="email" name="email" value="<?= e($email) ?>" required autofocus autocomplete="username">
+            <p class="note">Vul je e-mailadres in. Je krijgt een e-mail met een link om een nieuw wachtwoord te kiezen.</p>
+            <label class="field">
+                <span class="lbl">E-mailadres</span>
+                <input class="in" type="email" name="email" value="<?= e($email) ?>" required autofocus autocomplete="username">
             </label>
-            <button type="submit" class="button">Stuur resetlink</button>
+            <button type="submit" class="btn solid">Stuur resetlink</button>
         </form>
     <?php endif; ?>
     <p class="login-links"><a href="<?= e(admin_url('login.php')) ?>">Terug naar inloggen</a></p>

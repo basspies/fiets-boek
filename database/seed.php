@@ -1,5 +1,5 @@
 <?php
-// Startinhoud van de website. Wordt één keer door setup.php in de database gezet.
+// Startinhoud van de website. Wordt één keer in de database gezet (zie includes/schema.php).
 // Daarna past de klant alles aan via het CMS (/admin).
 
 return [
@@ -98,12 +98,23 @@ return [
          'We collect your cargo bike and bring it back after the work is done.'],
     ],
 
-    // [titel NL, titel EN, toelichting NL, toelichting EN] — de prijs vult de klant zelf in via het CMS.
-    'prices' => [
-        ['Kleine servicebeurt', 'Basic service', 'Controle en afstelling van remmen, versnellingen en banden.', 'Check and adjustment of brakes, gears and tyres.'],
-        ['Grote servicebeurt', 'Full service', 'Complete onderhoudsbeurt van je bakfiets.', 'Complete maintenance of your cargo bike.'],
-        ['Accu- en motorcontrole (Bosch)', 'Battery and motor check (Bosch)', 'Uitlezen en controleren van het elektrische systeem.', 'Reading out and checking the electric system.'],
-        ['Haal- en brengservice', 'Pickup and delivery', 'Ophalen en terugbrengen van je bakfiets.', 'Collecting and returning your cargo bike.'],
+    // Per groep: [naam NL, naam EN, regels]. Per regel: [titel NL, titel EN, toelichting NL, toelichting EN].
+    // De prijs vult de klant zelf in via het CMS.
+    'price_groups' => [
+        ['Onderhoud', 'Maintenance', [
+            ['Kleine servicebeurt', 'Basic service', 'Controle en afstelling van remmen, versnellingen en banden.', 'Check and adjustment of brakes, gears and tyres.'],
+            ['Grote servicebeurt', 'Full service', 'Complete onderhoudsbeurt van je bakfiets.', 'Complete maintenance of your cargo bike.'],
+            ['Accu- en motorcontrole (Bosch)', 'Battery and motor check (Bosch)', 'Uitlezen en controleren van het elektrische systeem.', 'Reading out and checking the electric system.'],
+        ]],
+        ['Reparatie', 'Repair', [
+            ['Arbeid per kwartier', 'Labour per 15 minutes', 'Exclusief onderdelen', 'Excluding parts'],
+            ['Band vervangen', 'Tyre replacement', 'Voor of achter', 'Front or rear'],
+            ['Remblokken vervangen', 'Brake pad replacement', 'Per rem', 'Per brake'],
+            ['Storing opsporen', 'Fault diagnosis', '', ''],
+        ]],
+        ['Haal- en brengservice', 'Pickup and delivery', [
+            ['Haal- en brengservice', 'Pickup and delivery', 'Ophalen en terugbrengen van je bakfiets.', 'Collecting and returning your cargo bike.'],
+        ]],
     ],
 
     'settings' => [
@@ -112,6 +123,13 @@ return [
         'email'            => 'info@fiets-boek.nl',
         'address_line1'    => 'Arnhemseweg 44-46',
         'address_line2'    => '3817 CJ Amersfoort',
+        'contact_bar_nl'   => 'Alleen op afspraak',
+        'contact_bar_en'   => 'By appointment only',
+        'notice_active'    => '0',
+        'notice_nl'        => '',
+        'notice_en'        => '',
+        'notice_from'      => '',
+        'notice_until'     => '',
         'opening_hours_nl' => "Maandag: gesloten\nDinsdag: 09.00 – 17.00\nWoensdag: 09.00 – 17.00\nDonderdag: gesloten\nVrijdag: 09.00 – 17.00\nZaterdag: 09.00 – 16.00\nZondag: gesloten",
         'opening_hours_en' => "Monday: closed\nTuesday: 09:00 – 17:00\nWednesday: 09:00 – 17:00\nThursday: closed\nFriday: 09:00 – 17:00\nSaturday: 09:00 – 16:00\nSunday: closed",
     ],

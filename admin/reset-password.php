@@ -36,6 +36,7 @@ $adminTitle = 'Nieuw wachtwoord';
 require __DIR__ . '/_header.php';
 ?>
 <div class="login-box">
+    <span class="logo">Bakfietsgarage<span>Amersfoort</span></span>
     <h1>Nieuw wachtwoord</h1>
     <?php if (!$reset): ?>
         <p class="flash flash-error" role="alert">
@@ -46,19 +47,19 @@ require __DIR__ . '/_header.php';
         <?php foreach ($errors as $error): ?>
             <p class="flash flash-error" role="alert"><?= e($error) ?></p>
         <?php endforeach; ?>
-        <form method="post" class="form">
+        <form method="post" class="group">
             <?= csrf_field() ?>
             <input type="hidden" name="token" value="<?= e($token) ?>">
-            <p class="muted">Nieuw wachtwoord voor <?= e($reset['email']) ?></p>
-            <label>
-                Nieuw wachtwoord (minimaal 10 tekens)
-                <input type="password" name="new_password" required minlength="10" autofocus autocomplete="new-password">
+            <p class="note">Nieuw wachtwoord voor <?= e($reset['email']) ?></p>
+            <label class="field">
+                <span class="lbl">Nieuw wachtwoord (minimaal 10 tekens)</span>
+                <input class="in" type="password" name="new_password" required minlength="10" autofocus autocomplete="new-password">
             </label>
-            <label>
-                Herhaal nieuw wachtwoord
-                <input type="password" name="repeat_password" required minlength="10" autocomplete="new-password">
+            <label class="field">
+                <span class="lbl">Herhaal nieuw wachtwoord</span>
+                <input class="in" type="password" name="repeat_password" required minlength="10" autocomplete="new-password">
             </label>
-            <button type="submit" class="button">Wachtwoord opslaan</button>
+            <button type="submit" class="btn solid">Wachtwoord opslaan</button>
         </form>
     <?php endif; ?>
     <p class="login-links"><a href="<?= e(admin_url('login.php')) ?>">Terug naar inloggen</a></p>

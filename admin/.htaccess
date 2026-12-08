@@ -1,3 +1,9 @@
+# De nette URL's van de website (.htaccess in de hoofdmap) gelden niet voor het beheer.
+# Zonder deze regel geeft /admin/ een 404 van de website.
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+
 # Hulpbestanden (_init.php, _header.php, _footer.php) niet direct openen.
 <FilesMatch "^_">
     Require all denied

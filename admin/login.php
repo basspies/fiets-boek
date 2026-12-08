@@ -50,21 +50,20 @@ $adminTitle = 'Inloggen';
 require __DIR__ . '/_header.php';
 ?>
 <div class="login-box">
-    <h1>Beheer Bakfietsgarage</h1>
-    <?php if ($error): ?>
-        <p class="flash flash-error" role="alert"><?= e($error) ?></p>
-    <?php endif; ?>
-    <form method="post" class="form">
+    <span class="logo">Bakfietsgarage<span>Amersfoort</span></span>
+    <h1>Inloggen</h1>
+    <?php show_messages($error === '' ? [] : [$error]); ?>
+    <form method="post" class="group">
         <?= csrf_field() ?>
-        <label>
-            E-mailadres
-            <input type="email" name="email" value="<?= e($email) ?>" required autofocus autocomplete="username">
+        <label class="field">
+            <span class="lbl">E-mailadres</span>
+            <input class="in" type="email" name="email" value="<?= e($email) ?>" required autofocus autocomplete="username">
         </label>
-        <label>
-            Wachtwoord
-            <input type="password" name="password" required autocomplete="current-password">
+        <label class="field">
+            <span class="lbl">Wachtwoord</span>
+            <input class="in" type="password" name="password" required autocomplete="current-password">
         </label>
-        <button type="submit" class="button">Inloggen</button>
+        <button type="submit" class="btn solid">Inloggen</button>
     </form>
     <p class="login-links"><a href="<?= e(admin_url('forgot-password.php')) ?>">Wachtwoord vergeten?</a></p>
 </div>
