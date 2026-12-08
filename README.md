@@ -10,10 +10,10 @@ Team (Het Bureau): Mahmoud (techniek en CMS), Nielan (website), Bas.
 Nodig: PHP 8.2 of hoger (zit in XAMPP). Lokaal is geen databaseserver nodig: we gebruiken SQLite.
 
 1. Kopieer `config.example.php` naar `config.php`.
-2. Maak de database, de startinhoud en een admin-account:
+2. Maak de database, de startinhoud en het testaccount:
 
    ```bash
-   php setup.php --email=jouwnaam@voorbeeld.nl --password=eenlangwachtwoord --name=JouwNaam
+   php setup.php --email=admin@bakfietsgarage.test --password=cd6dc3ee5aec9ec7 --name=JouwNaam
    ```
 
 3. Start de server:
@@ -22,7 +22,12 @@ Nodig: PHP 8.2 of hoger (zit in XAMPP). Lokaal is geen databaseserver nodig: we 
    php -S localhost:8000
    ```
 
-4. Open <http://localhost:8000/admin/>.
+4. Open <http://localhost:8000/admin/> en log in:
+
+   - E-mail: `admin@bakfietsgarage.test`
+   - Wachtwoord: `cd6dc3ee5aec9ec7`
+
+   Dit account is alleen om te testen. Iedereen kan dit lezen, dus gebruik op de live website een ander wachtwoord.
 
 **Liever MySQL (bijvoorbeeld met Docker)?** Zet in `config.php` `'driver' => 'mysql'` en vul de gegevens in.
 Stap 2 maakt de database dan in MySQL aan. Met Docker open je het CMS op <http://localhost/Web/fiets/admin/>.
@@ -141,4 +146,5 @@ $fromPrice = home_price();
    `'site_url' => 'https://bakfietsgarage.nl'` en `'mail' => ['method' => 'mail', ...]`.
    Test daarna of de mail van "wachtwoord vergeten" echt aankomt.
 4. Via SSH `php setup.php --email=... --password=... --name=...` draaien voor het account van de klant.
+   Kies een nieuw wachtwoord, niet dat van het testaccount.
 5. Domein bakfietsgarage.nl (Hostnet) naar de nieuwe hosting laten wijzen en HTTPS aanzetten.
