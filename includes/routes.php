@@ -30,6 +30,7 @@ function find_page_key(string $lang, string $slug): ?string
 function page_url(string $key, ?string $lang = null): string
 {
     $lang ??= lang();
+    // One-pager: elke pagina is een sectie op de homepagina, de slug is het anker.
     $slug = PAGES[$key][$lang];
-    return url($lang . '/' . ($slug === '' ? '' : $slug));
+    return url($lang . '/') . ($slug === '' ? '' : '#' . $slug);
 }

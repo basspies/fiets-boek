@@ -30,23 +30,15 @@ $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="<?= e(t('menu')) ?>"><span aria-hidden="true"></span></button>
         <nav class="main-nav" id="main-nav" aria-label="<?= e(t('menu')) ?>">
             <?php foreach ($nav as $k): ?>
-                <a href="<?= e(page_url($k)) ?>"<?= $key === $k ? ' aria-current="page"' : '' ?>><?= e(t('nav_' . $k)) ?></a>
+                <a href="<?= e(page_url($k)) ?>"><?= e(t('nav_' . $k)) ?></a>
             <?php endforeach; ?>
-            <a class="btn btn-solid" href="<?= e(page_url('contact')) ?>"<?= $key === 'contact' ? ' aria-current="page"' : '' ?>><?= e(t('nav_contact')) ?></a>
+            <a class="btn btn-solid" href="<?= e(page_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
         </nav>
     </div>
 </header>
 
 <main id="main">
-    <?php
-    if (!$page) {
-        require ROOT . '/templates/pages/404.php';
-    } elseif (is_file(ROOT . "/templates/pages/{$key}.php")) {
-        require ROOT . "/templates/pages/{$key}.php";
-    } else {
-        require ROOT . '/templates/pages/page.php';
-    }
-    ?>
+    <?php require ROOT . '/templates/pages/' . ($page ? 'home' : '404') . '.php'; ?>
 </main>
 
 <footer class="site-footer">
@@ -71,8 +63,13 @@ $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
     </div>
 </details>
 <script>
-document.querySelector('.menu-toggle').addEventListener('click', function () {
-    this.setAttribute('aria-expanded', String(this.getAttribute('aria-expanded') !== 'true'));
+var toggle = document.querySelector('.menu-toggle');
+toggle.addEventListener('click', function () {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+});
+// Mobiel menu dicht na het kiezen van een sectie.
+document.getElementById('main-nav').addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) toggle.setAttribute('aria-expanded', 'false');
 });
 </script>
 </body>

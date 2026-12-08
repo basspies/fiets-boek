@@ -30,4 +30,6 @@ return [
     'email'              => 'Email',
     'not_found'          => 'Page not found',
     'back_home'          => 'Back to the home page',
+    'on_request'         => 'On request',
+    'whatsapp_us'        => 'Send a WhatsApp',
 ];
