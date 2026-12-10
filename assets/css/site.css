@@ -54,6 +54,8 @@ p { margin: 0; }
 .brand-urban-arrow { background: #3d4a44; }
 .brand-gazelle-makki { background: #4a4540; }
 .brand-lovens { background: #40464d; }
+.brand-carqon { background: #4d4340; }
+.brand-winora { background: #3f4a4d; }
 .bike { width: 100%; max-width: 240px; height: auto; transition: transform .2s; }
 .brand-card:hover .bike { transform: translateX(4px); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
@@ -116,7 +118,11 @@ html { scroll-behavior: smooth; }
 .fab-menu a:hover { background: var(--soft); }
 
 @media (min-width: 720px) {
-    .brands, .teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* 5 merken: 3 op de eerste rij, de laatste 2 samen op de tweede rij. */
+    .brands { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .brands li { grid-column: span 2; }
+    .brands li:nth-child(n+4):nth-last-child(-n+2) { grid-column: span 3; }
     .brand-card { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; gap: 0; }
     .brand-photo { width: auto; height: 220px; border-radius: 0; font-size: 14px; }
     .brand-body { padding: 20px; gap: 4px; }
@@ -142,7 +148,10 @@ html { scroll-behavior: smooth; }
     .hero { gap: 32px; padding-top: 72px; padding-bottom: 64px; }
     .hero h1 { font-size: 46px; }
     .lead { font-size: 18px; }
-    .brand-photo { height: 260px; }
+    /* Breed scherm: alle 5 merken naast elkaar. */
+    .brands { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .brands li, .brands li:nth-child(n+4):nth-last-child(-n+2) { grid-column: auto; }
+    .brand-photo { height: 200px; }
     .teasers { gap: 32px; padding-bottom: 72px; }
     .teasers h2 { font-size: 22px; }
     .section { padding: 72px 0; scroll-margin-top: 88px; }

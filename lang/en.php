@@ -16,7 +16,7 @@ return [
     'maintenance'        => 'Maintenance',
     'maintenance_text'   => 'Services, brakes, tyres and drivetrain.',
     'repair'             => 'Repair',
-    'repair_text'        => 'Fault finding, battery and motor checks (Bosch).',
+    'repair_text'        => 'Fault finding, battery and motor checks (Bosch) and damage repair.',
     'service_text'       => 'We pick up your cargo bike and bring it back.',
     'from'               => 'From',
     'all_services'       => 'All services',

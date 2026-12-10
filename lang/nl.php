@@ -16,7 +16,7 @@ return [
     'maintenance'        => 'Onderhoud',
     'maintenance_text'   => 'Servicebeurten, remmen, banden en aandrijving.',
     'repair'             => 'Reparatie',
-    'repair_text'        => 'Storingen opsporen, accu- en motorcontrole (Bosch).',
+    'repair_text'        => 'Storingen opsporen, accu- en motorcontrole (Bosch) en schadeherstel.',
     'service_text'       => 'Wij halen je bakfiets op en brengen hem terug.',
     'from'               => 'Vanaf',
     'all_services'       => 'Alle diensten',

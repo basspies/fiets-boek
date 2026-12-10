@@ -1,7 +1,7 @@
 <?php
 /** @var array $page */
 // One-pager: hero, teasers en "Waarom", daarna elke CMS-pagina als sectie met de slug als anker.
-$brands = ['urban-arrow' => 'Urban Arrow', 'gazelle-makki' => 'Gazelle Makki', 'lovens' => 'Lovens'];
+$brands = ['urban-arrow' => 'Urban Arrow', 'gazelle-makki' => 'Gazelle Makki', 'lovens' => 'Lovens', 'carqon' => 'Carqon', 'winora' => 'Winora'];
 // Welke prijs op de homepagina staat, kies je in het CMS bij Prijzen.
 $fromPrice = home_price();
 // Het CMS-voorbeeld geeft hier een concept van één pagina mee; de rest komt uit de database.
