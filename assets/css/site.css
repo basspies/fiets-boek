@@ -1,4 +1,4 @@
-/* Website Bakfietsgarage Amersfoort: homepagina volgens wireframe C ("Kies je merk"). */
+/* Website Bakfietsgarage Amersfoort: one-pager, bovenaan wireframe C ("Kies je merk"). */
 :root {
     --ink: #2b2f2d;
     --muted: #565d59;
@@ -63,13 +63,7 @@ p { margin: 0; }
 .teasers div { display: flex; flex-direction: column; gap: 4px; }
 .teasers h2 { font-size: 20px; }
 
-.about { display: grid; gap: 12px; padding-bottom: 40px; }
-.about img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-.about div { display: flex; flex-direction: column; gap: 12px; }
-.about h2 { font-size: 22px; }
-.about p { line-height: 1.6; }
-
-.why { background: var(--soft); margin-bottom: 40px; }
+.why { background: var(--soft); }
 .why-inner { padding-top: 32px; padding-bottom: 32px; display: grid; gap: 12px; }
 .why h2 { font-size: 22px; }
 .why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -77,7 +71,27 @@ p { margin: 0; }
 .why li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg); }
 .about-art { height: 200px; border-radius: 8px; background: var(--soft); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 24px; }
 
-/* Overige pagina's (tijdelijk) */
+/* One-pager: secties (diensten, prijzen, merken, service, over ons, contact) */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.site-header { position: sticky; top: 0; z-index: 15; }
+.section { padding: 40px 0; scroll-margin-top: 72px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-prijzen, .section-service, .section-contact { background: var(--soft); border-top: 0; }
+.section-inner { display: grid; gap: 24px; }
+.section-text { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.section h2 { font-size: 26px; }
+.section h3 { font-size: 18px; margin: 0; }
+.section-text p, .section-text ul { margin: 0; line-height: 1.6; }
+.section img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cards li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.price-list strong { white-space: nowrap; }
+.contact-box { display: flex; flex-direction: column; gap: 16px; line-height: 1.6; }
+
+/* 404 */
 .page { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; padding-bottom: 48px; max-width: 800px; }
 .page h1 { font-size: 32px; }
 .page h2 { font-size: 22px; margin-top: 8px; }
@@ -103,12 +117,13 @@ p { margin: 0; }
     .brand-photo { width: auto; height: 220px; border-radius: 0; font-size: 14px; }
     .brand-body { padding: 20px; gap: 4px; }
     .brand-body strong { font-size: 20px; }
-    .about { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
-    .about img, .about-art { height: 320px; }
+    .section-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; align-items: start; }
+    .section-diensten .section-inner, .section-merken .section-inner { grid-template-columns: 1fr; }
+    .section-diensten .cards, .section-merken .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .section img, .about-art { height: 320px; }
     .why-inner { grid-template-columns: 1fr 2fr; column-gap: 56px; align-items: start; padding-top: 56px; padding-bottom: 56px; }
     .why-inner p { grid-column: 2; }
     .why ul { grid-template-columns: 1fr 1fr; }
-    .why { margin-bottom: 72px; }
     .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 }
 
@@ -126,8 +141,8 @@ p { margin: 0; }
     .brand-photo { height: 260px; }
     .teasers { gap: 32px; padding-bottom: 72px; }
     .teasers h2 { font-size: 22px; }
-    .about { padding-bottom: 72px; }
-    .about h2 { font-size: 30px; }
+    .section { padding: 72px 0; scroll-margin-top: 88px; }
+    .section h2 { font-size: 34px; }
     .site-footer { padding: 40px 0; }
     .fab { display: none; }
 }

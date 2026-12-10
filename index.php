@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Website: /nl/diensten, /en/services enz. (zie includes/routes.php).
+// Website: one-pager op /nl/ en /en/ (zie includes/routes.php).
 require __DIR__ . '/includes/bootstrap.php';
 
 $path = trim(substr(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', strlen(BASE)), '/');
@@ -15,6 +15,11 @@ if ($parts === [] || !in_array($parts[0], LANGS, true)) {
 } else {
     set_lang($parts[0]);
     $key = find_page_key(lang(), $parts[1] ?? '');
+    // Oude losse pagina's (/nl/prijzen) blijven werken: door naar de sectie op de one-pager.
+    if ($key !== null && $key !== 'home') {
+        http_response_code(301);
+        redirect(page_url($key));
+    }
 }
 
 $page = $key ? get_page($key) : null;

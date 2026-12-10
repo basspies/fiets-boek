@@ -30,4 +30,6 @@ return [
     'email'              => 'E-mail',
     'not_found'          => 'Pagina niet gevonden',
     'back_home'          => 'Terug naar de homepagina',
+    'on_request'         => 'Op aanvraag',
+    'whatsapp_us'        => 'Stuur een WhatsApp',
 ];
