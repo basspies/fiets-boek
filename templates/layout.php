@@ -1,7 +1,6 @@
 <?php
 /** @var ?string $key  @var ?array $page */
 $other = lang() === 'nl' ? 'en' : 'nl';
-$title = $page ? field($page, 'title') : t('not_found');
 $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
 ?>
 <!doctype html>
@@ -9,7 +8,7 @@ $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?> | Bakfietsgarage Amersfoort</title>
+    <title><?= e($page ? seo_title($page) : t('not_found') . ' | Bakfietsgarage Amersfoort') ?></title>
     <?php if ($page): ?>
         <meta name="description" content="<?= e(field($page, 'meta')) ?>">
         <?php foreach (LANGS as $l): ?>
@@ -23,6 +22,7 @@ $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
 </head>
 <body>
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>
+<?php if (($notice = notice()) !== ''): ?><p class="notice" role="status"><?= e($notice) ?></p><?php endif; ?>
 <header class="site-header">
     <div class="wrap header-row">
         <a class="logo" href="<?= e(page_url('home')) ?>">Bakfietsgarage<span>Amersfoort</span></a>
@@ -45,7 +45,7 @@ $nav = ['diensten', 'prijzen', 'merken', 'service', 'over-ons'];
     <div class="wrap footer-grid">
         <div><strong>Bakfietsgarage Amersfoort</strong><br><?= e(t('part_of')) ?></div>
         <div><?= e(setting('address_line1')) ?><br><?= e(setting('address_line2')) ?></div>
-        <div><strong><?= e(t('by_appointment')) ?></strong><br><?= nl2br(e(setting_lang('opening_hours'))) ?></div>
+        <div><strong><?= e(setting_lang('contact_bar')) ?></strong><br><?= opening_hours_html() ?></div>
         <div>
             <a href="<?= e(phone_link()) ?>"><?= e(setting('phone')) ?></a><br>
             <a href="<?= e(mail_link()) ?>"><?= e(setting('email')) ?></a><br>

@@ -310,6 +310,13 @@ function opening_hours(): array
     return $hours;
 }
 
+// Openingstijden als HTML-regels voor de website: "Maandag: gesloten<br>Dinsdag: 09.00 – 17.00…"
+function opening_hours_html(): string
+{
+    $hours = opening_hours();
+    return implode('<br>', array_map(fn ($day, $time) => e("$day: $time"), array_keys($hours), $hours));
+}
+
 function opening_text(array $row, string $lang): string
 {
     if ($row['status'] === 'closed') {

@@ -2,8 +2,10 @@
 /** @var array $page */
 // One-pager: hero, teasers en "Waarom", daarna elke CMS-pagina als sectie met de slug als anker.
 $brands = ['urban-arrow' => 'Urban Arrow', 'gazelle-makki' => 'Gazelle Makki', 'lovens' => 'Lovens'];
-// shortcut: prijs is vrije tekst, dus "vanaf" = eerste prijs in de CMS-volgorde; echte minimum als prijs een getal wordt.
-$fromPrice = db_one("SELECT price FROM prices WHERE active = 1 AND price <> '' ORDER BY sort_order, id")['price'] ?? null;
+// Welke prijs op de homepagina staat, kies je in het CMS bij Prijzen.
+$fromPrice = home_price();
+// Het CMS-voorbeeld geeft hier een concept van één pagina mee; de rest komt uit de database.
+$home = $page['page_key'] === 'home' ? $page : get_page('home');
 $sections = ['diensten', 'prijzen', 'merken', 'service', 'over-ons', 'contact'];
 // CMS-tussenkoppen (##) worden h3, want de sectietitel is al h2.
 $body = fn (array $row) => str_replace(['<h2>', '</h2>'], ['<h3>', '</h3>'], text_to_html(field($row, 'body')));
@@ -11,7 +13,7 @@ $body = fn (array $row) => str_replace(['<h2>', '</h2>'], ['<h3>', '</h3>'], tex
 <section class="wrap hero">
     <div class="hero-text">
         <h1><?= e(t('home_question')) ?></h1>
-        <p class="lead"><?= e(field($page, 'intro')) ?></p>
+        <p class="lead"><?= e(field($home, 'intro')) ?></p>
         <div class="actions">
             <a class="btn btn-solid" href="<?= e(page_url('contact')) ?>"><?= e(t('make_appointment')) ?></a>
             <a class="btn" href="<?= e(phone_link()) ?>"><?= e(t('call_us')) ?> <?= e(setting('phone')) ?></a>
@@ -47,14 +49,14 @@ $body = fn (array $row) => str_replace(['<h2>', '</h2>'], ['<h3>', '</h3>'], tex
     </div>
 </section>
 
-<?php if (trim(field($page, 'body')) !== ''): ?>
+<?php if (trim(field($home, 'body')) !== ''): ?>
 <section class="why">
-    <div class="wrap why-inner"><?= text_to_html(field($page, 'body')) ?></div>
+    <div class="wrap why-inner"><?= text_to_html(field($home, 'body')) ?></div>
 </section>
 <?php endif; ?>
 
 <?php foreach ($sections as $k):
-    $sec = get_page($k);
+    $sec = $k === $page['page_key'] ? $page : get_page($k);
     if (!$sec) continue;
     $image = upload_url($sec['image']);
 ?>
@@ -73,14 +75,19 @@ $body = fn (array $row) => str_replace(['<h2>', '</h2>'], ['<h3>', '</h3>'], tex
                 <?php endforeach; ?>
             </ul>
         <?php elseif ($k === 'prijzen'): ?>
-            <ul class="price-list">
-                <?php foreach (db_all('SELECT * FROM prices WHERE active = 1 ORDER BY sort_order, id') as $p): ?>
-                    <li>
-                        <div><h3><?= e(field($p, 'title')) ?></h3><?php if (trim(field($p, 'text')) !== ''): ?><p><?= e(field($p, 'text')) ?></p><?php endif; ?></div>
-                        <strong><?= e(trim($p['price']) !== '' ? $p['price'] : t('on_request')) ?></strong>
-                    </li>
+            <div class="price-groups">
+                <?php foreach (price_groups() as $group): ?>
+                    <h3><?= e(field($group, 'name')) ?></h3>
+                    <ul class="price-list">
+                        <?php foreach ($group['rows'] as $p): ?>
+                            <li>
+                                <div><h4><?= e(field($p, 'title')) ?></h4><?php if (trim(field($p, 'text')) !== ''): ?><p><?= e(field($p, 'text')) ?></p><?php endif; ?></div>
+                                <strong><?= e(trim($p['price']) !== '' ? $p['price'] : t('on_request')) ?></strong>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
                 <?php endforeach; ?>
-            </ul>
+            </div>
         <?php elseif ($k === 'merken'): ?>
             <ul class="cards">
                 <?php foreach ($brands as $slug => $name): ?>
@@ -95,7 +102,7 @@ $body = fn (array $row) => str_replace(['<h2>', '</h2>'], ['<h3>', '</h3>'], tex
                     <a class="btn" href="<?= e(mail_link()) ?>"><?= e(setting('email')) ?></a>
                 </div>
                 <p><?= e(setting('address_line1')) ?><br><?= e(setting('address_line2')) ?></p>
-                <p><strong><?= e(t('by_appointment')) ?></strong><br><?= nl2br(e(setting_lang('opening_hours'))) ?></p>
+                <p><strong><?= e(setting_lang('contact_bar')) ?></strong><br><?= opening_hours_html() ?></p>
             </div>
         <?php elseif ($image): ?>
             <img src="<?= e($image) ?>" alt="" loading="lazy">

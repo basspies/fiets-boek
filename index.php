@@ -3,6 +3,12 @@ declare(strict_types=1);
 
 // Website: one-pager op /nl/ en /en/ (zie includes/routes.php).
 require __DIR__ . '/includes/bootstrap.php';
+require ROOT . '/includes/schema.php';
+
+// Nieuwe versie van het CMS binnengehaald? Dan eerst de database bijwerken (zoals admin/_init.php).
+if ((int) setting('db_version') < DB_VERSION) {
+    update_database();
+}
 
 $path = trim(substr(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', strlen(BASE)), '/');
 $parts = $path === '' ? [] : explode('/', $path, 2);
