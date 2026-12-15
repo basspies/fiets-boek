@@ -180,15 +180,17 @@ function add_start_content(): void
             db_run('INSERT INTO price_groups (name_nl, name_en, sort_order) VALUES (?, ?, ?)', [$nameNl, $nameEn, ($i + 1) * 10]);
             $groupId = (int) db()->lastInsertId();
 
-            foreach ($rows as [$titleNl, $titleEn, $textNl, $textEn]) {
+            foreach ($rows as $row) {
+                [$titleNl, $titleEn, $textNl, $textEn] = $row;
+                $price = $row[4] ?? ''; // geen prijs = "Op aanvraag" op de website
                 $sort += 10;
                 $existing = db_one('SELECT id FROM prices WHERE title_nl = ?', [$titleNl]);
                 if ($existing) {
                     db_run('UPDATE prices SET group_id = ?, sort_order = ? WHERE id = ?', [$groupId, $sort, $existing['id']]);
                 } else {
                     db_run(
-                        'INSERT INTO prices (group_id, title_nl, title_en, text_nl, text_en, sort_order) VALUES (?, ?, ?, ?, ?, ?)',
-                        [$groupId, $titleNl, $titleEn, $textNl, $textEn, $sort]
+                        'INSERT INTO prices (group_id, title_nl, title_en, text_nl, text_en, price, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                        [$groupId, $titleNl, $titleEn, $textNl, $textEn, $price, $sort]
                     );
                 }
             }

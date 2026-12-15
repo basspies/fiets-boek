@@ -29,8 +29,8 @@ return [
             'title_en' => 'Prices',
             'intro_nl' => 'Duidelijke prijzen voor onderhoud en servicebeurten.',
             'intro_en' => 'Clear prices for maintenance and servicing.',
-            'body_nl'  => 'Twijfel je wat je bakfiets nodig heeft? Neem contact op, dan denken we met je mee.',
-            'body_en'  => 'Not sure what your cargo bike needs? Get in touch and we will help you decide.',
+            'body_nl'  => "## Onderhoudsbeurt Standaard: voor de regelmatige fietser\n\nGebruik jij je bakfiets dagelijks voor korte ritten, zoals kinderen naar school brengen of boodschappen doen? Met de Standaard onderhoudsbeurt blijft je fiets in topconditie en voorkom je verrassingen.\n\n- Ideaal voor regelmatig gebruik\n- Voorkomt slijtage en verlengt de levensduur\n\n## APK-keuring of onderhoud voor je bakfiets?\n\n[Neem contact met ons op](contact) en maak een afspraak. Als je je bakfiets komt brengen, krijg je eerst een offerte.",
+            'body_en'  => "## Standard service: for the regular cyclist\n\nDo you use your cargo bike every day for short trips, like taking the kids to school or doing the shopping? With the Standard service your bike stays in top condition and you avoid surprises.\n\n- Ideal for regular use\n- Prevents wear and extends its lifespan\n\n## Safety inspection (APK) or maintenance for your cargo bike?\n\n[Get in touch](contact) and make an appointment. When you bring in your cargo bike, you first get a quote.",
             'meta_nl'  => 'Prijzen voor bakfiets onderhoud en servicebeurten bij Bakfietsgarage Amersfoort.',
             'meta_en'  => 'Prices for cargo bike maintenance and servicing at Bakfietsgarage Amersfoort.',
         ],
@@ -104,12 +104,13 @@ return [
          'We collect your cargo bike and bring it back after the work is done.'],
     ],
 
-    // Per groep: [naam NL, naam EN, regels]. Per regel: [titel NL, titel EN, toelichting NL, toelichting EN].
-    // De prijs vult de klant zelf in via het CMS.
+    // Per groep: [naam NL, naam EN, regels]. Per regel: [titel NL, titel EN, toelichting NL, toelichting EN, prijs].
+    // Zonder prijs staat er "Op aanvraag" op de website. De klant past prijzen zelf aan in het CMS.
     'price_groups' => [
         ['Onderhoud', 'Maintenance', [
-            ['Kleine servicebeurt', 'Basic service', 'Controle en afstelling van remmen, versnellingen en banden.', 'Check and adjustment of brakes, gears and tyres.'],
+            ['Onderhoudsbeurt Standaard', 'Standard service', 'Voor de regelmatige fietser', 'For the regular cyclist', '€ 149'],
             ['Grote servicebeurt', 'Full service', 'Complete onderhoudsbeurt van je bakfiets.', 'Complete maintenance of your cargo bike.'],
+            ['APK-keuring', 'Safety inspection (APK)', 'Je krijgt eerst een offerte als je je bakfiets komt brengen.', 'You first get a quote when you bring in your cargo bike.'],
             ['Accu- en motorcontrole (Bosch)', 'Battery and motor check (Bosch)', 'Uitlezen en controleren van het elektrische systeem.', 'Reading out and checking the electric system.'],
         ]],
         ['Reparatie', 'Repair', [
